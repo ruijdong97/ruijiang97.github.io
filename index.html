@@ -98,7 +98,9 @@
       border:1px solid var(--line);
       background:#fff;
       box-shadow:0 2px 6px rgba(0,0,0,0.08);
+      cursor:zoom-in;
     }
+    .pub-fig-wide{max-width:100%; max-height:none}
     #pubs .pub-text{
       max-width:740px;
       margin:0 auto;
@@ -195,6 +197,9 @@
     <section id="pubs">
       <h2>Publications</h2>
       <div class="pub">
+        <img src="imgs/carprt-method.webp"
+             alt="CARPRT method overview: score calculation and class-specific prompt weight calculation"
+             class="pub-fig pub-fig-wide" data-lightbox>
         <div class="pub-text">
           <div class="title">
             CARPRT: Class-Aware Zero-Shot Prompt Reweighting for Black-Box Vision-Language Models
@@ -213,7 +218,7 @@
       </div>
 
       <div class="pub">
-        <img src="imgs/deg-net.png" alt="Overview figure" class="pub-fig" id="figureDegNet">
+        <img src="imgs/deg-net.png" alt="DEG-Net overview figure" class="pub-fig" data-lightbox>
         <div class="pub-text">
           <div class="title">
             Diversity-enhancing Generative Network for Few-shot Hypothesis Adaptation
@@ -264,7 +269,7 @@
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <img src="imgs/deg-net.png" alt="Overview figure preview">
+    <img id="lightboxImage" src="imgs/deg-net.png" alt="Publication figure preview">
   </div>
 
   <script>
@@ -273,9 +278,19 @@
 
     // Simple lightbox
     const lb = document.getElementById('lightbox');
-    const fig = document.getElementById('figureDegNet');
-    fig.addEventListener('click', ()=> lb.classList.add('show'));
-    lb.addEventListener('click', ()=> lb.classList.remove('show'));
+    const lbImage = document.getElementById('lightboxImage');
+    document.querySelectorAll('[data-lightbox]').forEach((figure) => {
+      figure.addEventListener('click', () => {
+        lbImage.src = figure.src;
+        lbImage.alt = figure.alt;
+        lb.classList.add('show');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+    lb.addEventListener('click', () => {
+      lb.classList.remove('show');
+      lb.setAttribute('aria-hidden', 'true');
+    });
   </script>
 </body>
 </html>
